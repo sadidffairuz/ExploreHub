@@ -855,41 +855,6 @@ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fi
 
 /* Navigasi mobile beranda */
 @media (max-width: 760px) {
-  .site-nav {
-    position: absolute;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 16px 20px;
-  }
-
-  .site-nav nav {
-    display: flex;
-    order: 3;
-    width: 100%;
-    gap: 18px;
-    overflow-x: auto;
-    white-space: nowrap;
-    padding: 10px 0;
-    scrollbar-width: none;
-  }
-
-  .site-nav nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .site-nav nav a {
-    flex-shrink: 0;
-    font-size: 12px;
-  }
-
-  .nav-actions {
-    gap: 8px;
-  }
-
-  .nav-button {
-    padding: 10px 13px;
-    font-size: 11px;
-  }
 
   /* Hero tidak bertabrakan dengan navigasi */
   .hero-sand {
@@ -1026,10 +991,12 @@ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fi
    ========================================= */
 
 /* Tombol hamburger disembunyikan di desktop */
+/* HAMBURGER MENU */
 .mobile-menu-toggle {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
   padding: 10px;
   border: 1px solid rgba(255,255,255,.45);
   border-radius: 10px;
@@ -1039,11 +1006,13 @@ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fi
   justify-content: center;
   align-items: center;
   gap: 5px;
+  position: relative;
+  z-index: 9999;
 }
 
 .mobile-menu-toggle span {
   display: block;
-  width: 19px;
+  width: 20px;
   height: 2px;
   background: #fff;
   border-radius: 5px;
@@ -1078,7 +1047,6 @@ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fi
     display: flex;
   }
 
-  /* Menu tertutup secara default */
   .site-nav nav {
     display: none;
     position: absolute;
@@ -1093,10 +1061,9 @@ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fi
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 14px;
     box-shadow: 0 12px 30px rgba(0,0,0,.2);
-    z-index: 100;
+    z-index: 9998;
   }
 
-  /* Menu terbuka ketika tombol ditekan */
   .site-nav nav.is-open {
     display: flex;
   }

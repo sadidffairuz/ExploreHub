@@ -163,7 +163,7 @@ const FALLBACK_DESTINATIONS = [
 // Endpoint REST API
 // Mendukung endpoint online GitHub Raw publik dengan CORS (*) serta local path
 const API_ENDPOINTS = [
-  "http://127.0.0.1:8000/api/destinations",
+  "https://steadfast-wonder-production-dc4a9149.up.railway.app/api/destinations",
   "data/destinations.json",
   "../assets/data/destinations.json"
 ];

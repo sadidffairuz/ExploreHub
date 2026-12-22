@@ -847,3 +847,100 @@ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fi
 .availability-badge.available{background:#e6f2e8;color:#285d3d}
 .availability-badge.contact{background:#f7eadb;color:#87511f}
 @media(max-width:600px){.card-action-group{align-items:flex-start}.destination-grid{grid-template-columns:1fr}}
+
+/* =================================
+   EXPLOREHUB - MOBILE HAMBURGER FIX
+================================= */
+
+button.mobile-menu-toggle {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 10px;
+  background: rgba(23,61,50,.85);
+  color: #fff;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+button.mobile-menu-toggle span {
+  display: block;
+  flex: 0 0 2px;
+  width: 20px;
+  height: 2px;
+  min-height: 2px;
+  padding: 0;
+  margin: 0;
+  background: #fff;
+  border: 0;
+  border-radius: 5px;
+}
+
+@media (max-width: 760px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+
+  .site-nav nav {
+    display: none;
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+    padding: 12px 18px;
+    flex-direction: column;
+    gap: 0;
+    background: #173d32;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    z-index: 9998;
+  }
+
+  .site-nav nav.is-open {
+    display: flex;
+  }
+
+  .site-nav nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 2px;
+    color: #fff;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+
+  .site-nav nav a:last-child {
+    border-bottom: none;
+  }
+
+  .site-nav .nav-actions {
+    margin-left: auto;
+    gap: 10px;
+  }
+
+  button.mobile-menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 9999;
+  }
+
+  .hero-sand {
+    padding-top: 155px;
+  }
+}

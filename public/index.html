@@ -247,8 +247,6 @@
     <small>© 2026 ExploreHub · Jelajahi Indonesia, temukan ceritamu</small>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
-</body>
 <script src="../assets/js/main.js"></script>
 
 <script>
@@ -256,14 +254,14 @@ function toggleExploreMenu() {
   const menu = document.getElementById('mobileNav');
   const button = document.getElementById('mobileMenuToggle');
 
+  if (!menu || !button) return;
+
   const opened = menu.classList.toggle('is-open');
 
   button.setAttribute('aria-expanded', opened ? 'true' : 'false');
   button.setAttribute('aria-label', opened ? 'Tutup navigasi' : 'Buka navigasi');
 }
 </script>
-  
 
 </body>
-
 </html>
