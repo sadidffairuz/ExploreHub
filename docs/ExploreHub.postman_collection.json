@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "ExploreHub REST API",
+    "description": "Koleksi pengujian endpoint ExploreHub. Atur base_url dan admin_email/admin_password sebelum digunakan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key":"base_url","value":"http://127.0.0.1:8080"},
+    {"key":"token","value":""},
+    {"key":"destination_id","value":"exp-01"},
+    {"key":"admin_email","value":"admin@example.com"},
+    {"key":"admin_password","value":"change-this-password"}
+  ],
+  "item": [
+    {"name":"Public - List Destinations","request":{"method":"GET","url":"{{base_url}}/api/destinations"}},
+    {"name":"Public - Destination Detail","request":{"method":"GET","url":"{{base_url}}/api/destinations/{{destination_id}}"}},
+    {"name":"Auth - Login Admin","event":[{"listen":"test","script":{"exec":["const body = pm.response.json();","if (body.token) pm.collectionVariables.set('token', body.token);"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}"},"url":"{{base_url}}/api/auth/login"}},
+    {"name":"Protected - Create Destination","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Wisata Alam Contoh\",\n  \"category\": \"alam\",\n  \"location\": \"Malang, Jawa Timur\",\n  \"description\": \"Deskripsi destinasi yang sudah diverifikasi.\",\n  \"price\": 150000\n}"},"url":"{{base_url}}/api/destinations"}},
+    {"name":"Protected - Update Destination","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Nama Destinasi Diperbarui\"\n}"},"url":"{{base_url}}/api/destinations/{{destination_id}}"}},
+    {"name":"Protected - Delete Destination","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url}}/api/destinations/{{destination_id}}"}},
+    {"name":"Public - Create Booking Request","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"activity\": \"Trekking\",\n  \"destination\": \"Bromo, Jawa Timur\",\n  \"date\": \"2027-01-15\",\n  \"people\": 2,\n  \"name\": \"Nama Penguji\",\n  \"phone\": \"081234567890\",\n  \"notes\": \"Permintaan uji coba\"\n}"},"url":"{{base_url}}/api/bookings"}},
+    {"name":"Protected - List Booking Requests","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base_url}}/api/bookings"}}
+  ]
+}

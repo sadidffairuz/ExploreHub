@@ -1,0 +1,4 @@
+/.env
+/storage/*.json
+/public/uploads/destinations/*
+!/public/uploads/destinations/index.html
