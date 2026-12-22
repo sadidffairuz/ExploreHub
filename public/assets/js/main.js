@@ -393,7 +393,7 @@ function applyFiltersAndRender() {
                 <button type="button" class="btn-card-detail" data-id="${dest.id}">
                   Detail
                 </button>
-                <a class="btn-card-book" href="booking.php?activity=${encodeURIComponent(dest.title)}&destination=${encodeURIComponent(dest.location)}">
+                <a class="btn-card-book" href="booking.html?activity=${encodeURIComponent(dest.title)}&destination=${encodeURIComponent(dest.location)}">
                   Pesan <span>→</span>
                 </a>
               </div>
@@ -491,7 +491,7 @@ function openDetailModal(dest) {
           <small>Total Estimasi</small>
           <strong style="font-size:22px">${formattedPrice}</strong>
         </div>
-        <a class="modal-cta-book" href="booking.php?activity=${encodeURIComponent(dest.title)}&destination=${encodeURIComponent(dest.location)}">
+        <a class="modal-cta-book" href="booking.html?activity=${encodeURIComponent(dest.title)}&destination=${encodeURIComponent(dest.location)}">
           Lanjut ke Reservasi →
         </a>
       </div>

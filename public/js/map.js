@@ -35,7 +35,7 @@ function renderMarkers(type="all") {
         <strong style="font:700 15px Manrope">${a.name}</strong>
         <div style="font-size:11px;color:#6d7478;margin:5px 0 8px">${a.city}</div>
         <div style="font-weight:700;font-size:12px;margin-bottom:10px">Estimasi: ${a.price}</div>
-        <a href="booking.php?activity=${encodeURIComponent(a.name)}&destination=${encodeURIComponent(a.city)}"
+        <a href="booking.html?activity=${encodeURIComponent(a.name)}&destination=${encodeURIComponent(a.city)}"
            style="display:inline-block;background:#263b31;color:#fff;padding:8px 11px;border-radius:4px;font-size:11px;font-weight:800">
           Lihat & Booking →
         </a>

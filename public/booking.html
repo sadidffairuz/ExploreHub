@@ -1,14 +1,298 @@
+
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=booking.php">
-  <link rel="canonical" href="booking.php">
-  <title>Reservasi Perjalanan | ExploreHub</title>
+  <title>Rencanakan Perjalanan | ExploreHub</title>
+  <meta name="description" content="Rencanakan pengalaman perjalanan di Indonesia bersama ExploreHub.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <p>Mengalihkan ke halaman reservasi ExploreHub… <a href="booking.php">Lanjutkan</a>.</p>
-  <script>window.location.replace('booking.php' + window.location.search);</script>
+<body class="booking-page">
+
+<header class="booking-nav">
+  <a class="brand light-brand" href="index.html">
+    <span class="brand-mark">EH</span>
+    <span>Explore<span>Hub</span></span>
+  </a>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="maps.html">Peta</a>
+    <a href="index.html#pengalaman">Pengalaman</a>
+  </nav>
+  <a class="whatsapp-top" href="https://wa.me/6281359473372"
+     target="_blank" rel="noopener noreferrer">WhatsApp ExploreHub</a>
+</header>
+
+<main class="booking-main">
+  <section class="booking-intro">
+    <p class="eyebrow">MULAI PERJALANANMU</p>
+    <h1>Rencanakan perjalanan<br><em>tanpa ribet.</em></h1>
+    <p>Ceritakan rencana perjalananmu. Kami akan membantu menghubungkanmu dengan informasi pengalaman dan langkah konfirmasi berikutnya.</p>
+    <div class="booking-trust">
+      <span>01 Pilih pengalaman</span>
+      <span>02 Kirim permintaan</span>
+      <span>03 Konfirmasi</span>
+    </div>
+  </section>
+
+  <section class="booking-card">
+    <div class="booking-card-top">
+      <div>
+        <small>EXPLOREHUB JOURNEY PLANNER</small>
+        <h2 id="cardTitle">Mulai rencanakan</h2>
+      </div>
+      <span class="status-pill" id="statusPill">● Form aktif</span>
+    </div>
+
+    <div id="formAlert" class="php-alert" role="alert" hidden></div>
+
+    <form id="bookingForm">
+      <div class="form-group full">
+        <label for="activity">Pengalaman</label>
+        <select id="activity" name="activity" required>
+          <option value="">Pilih pengalaman</option>
+          <option>Rafting</option>
+          <option>Camping</option>
+          <option>Offroad</option>
+          <option>Trekking</option>
+          <option>Diving &amp; Snorkeling</option>
+          <option>Paralayang</option>
+          <option>Outbound</option>
+          <option>Wisata Alam</option>
+          <option>Air &amp; Laut</option>
+          <option>Gunung &amp; Alam</option>
+          <option>Adrenalin</option>
+          <option>Budaya &amp; Tradisi</option>
+        </select>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="destination">Destinasi</label>
+          <input id="destination" name="destination" type="text"
+            maxlength="160" placeholder="Kota / daerah" required>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Tanggal perjalanan</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="people">Jumlah peserta</label>
+          <input id="people" name="people" type="number"
+            min="1" max="100" value="2" required>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Nama pemesan</label>
+          <input id="name" name="name" type="text"
+            maxlength="100" placeholder="Nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Nomor WhatsApp</label>
+          <input id="phone" name="phone" type="tel"
+            inputmode="tel" placeholder="08xxxxxxxxxx" required>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Catatan <span>(opsional)</span></label>
+          <input id="notes" name="notes" type="text"
+            maxlength="1000" placeholder="Contoh: kebutuhan khusus">
+        </div>
+      </div>
+
+      <button class="submit-booking" id="submitBooking" type="submit">
+        Kirim permintaan perjalanan →
+      </button>
+
+      <p class="form-note">
+        Permintaan akan disimpan ke database ExploreHub.
+        Ketersediaan, harga akhir, dan detail perjalanan dikonfirmasi
+        terpisah melalui WhatsApp.
+      </p>
+    </form>
+
+    <div id="bookingSuccess" class="booking-success" hidden></div>
+  </section>
+</main>
+
+<script>
+const BOOKING_API =
+  "https://steadfast-wonder-production-dc4a9149.up.railway.app/api/bookings";
+
+const WHATSAPP_NUMBER = "6281359473372";
+
+const form = document.getElementById("bookingForm");
+const alertBox = document.getElementById("formAlert");
+const submitButton = document.getElementById("submitBooking");
+const successBox = document.getElementById("bookingSuccess");
+
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
+
+dateInput.min = localToday;
+
+const params = new URLSearchParams(window.location.search);
+if (params.has("activity")) {
+  document.getElementById("activity").value = params.get("activity");
+}
+if (params.has("destination")) {
+  document.getElementById("destination").value =
+    params.get("destination");
+}
+
+function showError(message) {
+  alertBox.textContent = message;
+  alertBox.hidden = false;
+  alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function normalizePhone(phone) {
+  return phone.trim().replace(/[^0-9+]/g, "");
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  alertBox.hidden = true;
+
+  const activity = document.getElementById("activity").value;
+  const destination = document.getElementById("destination").value.trim();
+  const date = dateInput.value;
+  const people = Number(document.getElementById("people").value);
+  const name = document.getElementById("name").value.trim();
+  const phone = normalizePhone(
+    document.getElementById("phone").value
+  );
+  const notes = document.getElementById("notes").value.trim();
+
+  if (!activity || !destination || !date || !name || !phone) {
+    showError("Mohon lengkapi seluruh kolom wajib.");
+    return;
+  }
+
+  if (date < localToday) {
+    showError("Tanggal perjalanan tidak boleh berada di masa lalu.");
+    return;
+  }
+
+  if (!Number.isInteger(people) || people < 1 || people > 100) {
+    showError("Jumlah peserta harus antara 1 sampai 100 orang.");
+    return;
+  }
+
+  if (!/^(\+?62|0)8[1-9][0-9]{6,11}$/.test(phone)) {
+    showError("Masukkan nomor WhatsApp Indonesia yang valid.");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Mengirim permintaan...";
+
+  const payload = {
+    destination_name: destination,
+    activity: activity,
+    travel_date: date,
+    participant_count: people,
+    customer_name: name,
+    customer_phone: phone,
+    notes: notes
+  };
+
+  try {
+    const response = await fetch(BOOKING_API, {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      let message = result.message || "Booking gagal disimpan.";
+
+      if (result.errors) {
+        message += " " + Object.values(result.errors)
+          .flat().join(" ");
+      }
+
+      throw new Error(message);
+    }
+
+    const booking = result.data || {};
+    const reference = booking.reference_code || "-";
+
+    form.hidden = true;
+    document.getElementById("cardTitle").textContent =
+      "Permintaan tersimpan";
+    document.getElementById("statusPill").textContent =
+      "● Tersimpan";
+
+    const waMessage =
+      "Halo ExploreHub, saya " + name +
+      " ingin menanyakan reservasi.\n\n" +
+      "Kode: " + reference + "\n" +
+      "Pengalaman: " + activity + "\n" +
+      "Destinasi: " + destination + "\n" +
+      "Tanggal: " + date + "\n" +
+      "Peserta: " + people + " orang\n" +
+      "Nomor saya: " + phone + "\n" +
+      "Catatan: " + (notes || "-") +
+      "\n\nMohon informasi ketersediaan dan detail selanjutnya. Terima kasih.";
+
+    successBox.innerHTML = `
+      <span class="success-icon">✓</span>
+      <div>
+        <small>KODE PERMINTAAN</small>
+        <h3>Terima kasih, ${escapeHTML(name)}.</h3>
+        <p>Permintaan perjalananmu sudah tersimpan. Ini belum merupakan tiket atau konfirmasi ketersediaan.</p>
+        <p>
+          <strong>${escapeHTML(activity)}</strong> ·
+          ${escapeHTML(destination)}<br>
+          ${escapeHTML(date)} · ${people} peserta
+        </p>
+        <a class="button button-green"
+          href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}"
+          target="_blank" rel="noopener noreferrer">
+          Lanjutkan ke WhatsApp →
+        </a>
+        <p><a href="booking.html">Buat permintaan lain</a></p>
+      </div>
+    `;
+    successBox.hidden = false;
+
+  } catch (error) {
+    showError(error.message || "Terjadi kesalahan saat mengirim booking.");
+    submitButton.disabled = false;
+    submitButton.textContent = "Kirim permintaan perjalanan →";
+  }
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+</script>
+
 </body>
 </html>
