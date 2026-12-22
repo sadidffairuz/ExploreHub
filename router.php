@@ -17,6 +17,10 @@ if ($uri === '/') {
     require __DIR__ . '/index.php';
     return true;
 }
+if ($uri === '/program-prioritas.php') {
+    require __DIR__ . '/public/program-prioritas.php';
+    return true;
+}
 $file = __DIR__ . $uri;
 if ($uri !== '/' && is_file($file)) return false;
 http_response_code(404);

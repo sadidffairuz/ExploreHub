@@ -660,6 +660,9 @@ $tanggalPembaruan = date("d F Y");
       <span class="brand-mark">EH</span>
       <span><?= htmlspecialchars($exploreHub->getName()); ?></span>
     </a>
+
+
+
     <nav>
       <a href="index.php#jelajah">Jelajah</a>
       <a href="index.php#pengalaman">Pengalaman</a>
@@ -669,7 +672,15 @@ $tanggalPembaruan = date("d F Y");
       <a href="booking.php">Booking</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-button" href="index.php">← Kembali ke Jelajah</a>
+      <a class="nav-button" href="index.php">Kembali ke Jelajah</a>
+      
+      <button class="mobile-menu-toggle" type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
     </div>
   </header>
 
@@ -875,7 +886,31 @@ $tanggalPembaruan = date("d F Y");
       <a href="booking.php">Booking</a>
     </div>
     <small>© 2026 ExploreHub · Temukan perjalanan berikutnya bersama kami</small>
-  </footer>
+   </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".mobile-menu-toggle");
+    const siteNav = document.querySelector(".site-nav nav");
+
+    if (menuToggle && siteNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = siteNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+        );
+      });
+
+      siteNav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          siteNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+        });
+      });
+    }
+  </script>
 
 </body>
 </html>
