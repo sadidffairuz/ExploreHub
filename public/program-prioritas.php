@@ -206,7 +206,18 @@ $tanggalPembaruan = date("d F Y");
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kurasi Destinasi dan Pengalaman | <?= htmlspecialchars($exploreHub->getName()); ?></title>
   <meta name="description" content="<?= htmlspecialchars($exploreHub->getTagline()); ?>. Temukan pilihan pengalaman wisata dan petualangan Indonesia.">
-  <link rel="canonical" href="program-prioritas.php">
+  <link rel="canonical" href="https://explorehub-production-587b7c92.up.railway.app/program-prioritas.php">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="ExploreHub">
+  <meta property="og:title" content="Kurasi Destinasi dan Pengalaman | ExploreHub">
+  <meta property="og:description" content="Temukan pilihan pengalaman wisata dan petualangan Indonesia bersama ExploreHub.">
+  <meta property="og:url" content="https://explorehub-production-587b7c92.up.railway.app/program-prioritas.php">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1530866495561-507c1c9b4b4f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1530866495561-507c1c9b4b4f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kurasi Destinasi dan Pengalaman | ExploreHub">
+  <meta name="twitter:description" content="Temukan pilihan pengalaman wisata dan petualangan Indonesia bersama ExploreHub.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -409,6 +420,12 @@ $tanggalPembaruan = date("d F Y");
     .program-section{
       background: var(--cream);
       padding: 80px 7vw 110px;
+    }
+    .program-section-title{
+      font: 700 32px/1.25 Manrope, sans-serif;
+      color: var(--forest);
+      margin: 0 0 28px;
+      letter-spacing: -0.03em;
     }
     .program-filter-bar{
       display: flex;
@@ -771,6 +788,7 @@ $tanggalPembaruan = date("d F Y");
 
   <!-- TASK 03: SSR DYNAMIC GRID CARDS MENGGUNAKAN METHOD OBJECT -->
   <main class="program-section">
+    <h2 class="program-section-title">Jelajahi Program Petualangan</h2>
     <div class="program-filter-bar">
       <!-- Filter Kategori Server-Side -->
       <div class="filter-pills-form">
